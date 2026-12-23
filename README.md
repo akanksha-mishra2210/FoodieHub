@@ -1,69 +1,84 @@
-# CodeIgniter 4 Application Starter
+# FoodieHub
 
-## What is CodeIgniter?
+A food ordering web application (Zomato/Swiggy-style) with customer and admin roles, a cart, online payments in Razorpay test mode, Cash on Delivery and order status tracking.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+# Features
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+<!-- **Customer** -->
+- Register, log in and log out
+- Browse and search restaurants by name or cuisine
+- View restaurant menus with veg / non-veg labels
+- AJAX cart (no page reload) that allows dishes from one restaurant at a time
+- Free delivery on orders above ₹100
+- Checkout with delivery details
+- Pay online with Razorpay (test mode) or choose Cash on Delivery
+- My Orders page with live order status (updates every 10 seconds)
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+<!-- **Admin** -->
+- Add and delete restaurants and dishes, with image upload
+- View all orders and update their status: placed, preparing, out for delivery, delivered
+- See which orders need cash collected on delivery
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+<!-- **Security and design** -->
+- Passwords hashed with `password_hash`
+- CSRF protection on all forms and AJAX requests
+- Role-based access using CodeIgniter filters
+- Totals are always recalculated on the server from database prices
+- Razorpay payment signature is verified on the server before an order is marked paid
+- Order items store the dish name and price at the time of ordering
 
-## Installation & updates
+## Tech Stack
+CodeIgniter 4, PHP, MySQL, jQuery (AJAX), Bootstrap 5, Razorpay API
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+## Screenshots
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+| Home | Menu |
+|---|---|
+| ![Home](screenshots/home.png) | ![Menu](screenshots/menu.png) |
+
+| Cart | Checkout |
+|---|---|
+| ![Cart](screenshots/cart.png) | ![Checkout](screenshots/checkout.png) |
+
+| My Orders | Admin Orders |
+|---|---|
+| ![My Orders](screenshots/my-orders.png) | ![Admin Orders](screenshots/admin-orders.png) |
 
 ## Setup
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+1. Clone the repository
+   
+   git clone https://github.com/yourusername/FoodieHub.git
+   cd FoodieHub
+   
+2. Install dependencies
+   
+   composer install
+   
+3. Copy `.env.example` to `.env` and fill in your database details and Razorpay **test** keys
+   
+   RAZORPAY_KEY_ID = rzp_test_xxxxxxxx
+   RAZORPAY_KEY_SECRET = xxxxxxxx
+   
+4. Create a MySQL database and import `database/schema.sql`
+5. Start the server
+   
+   php spark serve
+   
+6. Open `http://localhost:8080`
 
-## Important Change with index.php
+To get an admin account, register a user and then run in MySQL:
+<!-- sql -->
+UPDATE users SET role = 'admin' WHERE email = 'your@email.com';
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+## Notes
+- Online payments run in **Razorpay test mode**, so no real money is charged.
+- Use Razorpay's test card and netbanking details from their documentation.
 
-**Please** read the user guide for a better explanation of how CI4 works!
-
-## Repository Management
-
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
-
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
-
-## Server Requirements
-
-PHP version 8.2 or higher is required, with the following extensions installed:
-
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
-
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
-
-Additionally, make sure that the following extensions are enabled in your PHP:
-
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+## Future Improvements
+- Ratings and reviews
+- Coupon codes
+- Restaurant-owner and delivery-partner roles
+- Saved addresses and reorder
+- Email notifications
